@@ -1,0 +1,12 @@
+{
+  "name": "ali-riaz-devops-assignment",
+  "version": "1.0.0",
+  "description": "DevOps Lecture 08 CI/CD Assignment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

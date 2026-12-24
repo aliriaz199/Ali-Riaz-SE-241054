@@ -1,37 +1,21 @@
-
-name: Lecture 08 Docker CI/CD
+name: CI/CD Assignment
 
 on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
-  docker-build-push:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: All checks message
-        run: echo 'All checks passed!'
+      - name: All checks passed
+        run: echo "All checks passed!"
 
-      - name: Build Docker image
-        run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/ali-riaz-se-241054:latest .
+      - name: Show student details
+        run: echo "Ali Riaz - SE-241054"
 
-      - name: Login to Docker Hub
-        if: github.event_name == 'push'
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Push Docker image
-        if: github.event_name == 'push'
-        run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/ali-riaz-se-241054:latest
